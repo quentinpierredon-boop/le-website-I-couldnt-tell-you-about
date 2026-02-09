@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <title>Valentine ðŸ’–</title>
+
+  <style>
+
+    body {
+
+      font-family: Arial, sans-serif;
+
+      text-align: center;
+
+      margin-top: 100px;
+
+      background-color: #ffe6f0;
+
+      overflow: hidden;
+
+      position: relative;
+
+    }
+
+
+    h1 {
+
+      font-size: 48px;
+
+      color: #ff3366;
+
+    }
+
+
+    p {
+
+      font-size: 24px;
+
+      color: #333;
+
+    }
+
+
+    button {
+
+      font-size: 24px;
+
+      padding: 15px 30px;
+
+      margin: 20px;
+
+      cursor: pointer;
+
+      border: none;
+
+      border-radius: 10px;
+
+      transition: all 0.3s ease;
+
+    }
+
+
+    .yes-button {
+
+      background-color: #ff6699;
+
+      color: white;
+
+    }
+
+
+    .no-button {
+
+      background-color: #cccccc;
+
+      color: #333;
+
+      position: relative;
+
+    }
+
+
+    /* Floating hearts */
+
+    .heart {
+
+      position: absolute;
+
+      font-size: 24px;
+
+      animation: floatUp 5s linear infinite;
+
+      pointer-events: none;
+
+    }
+
+
+    @keyframes floatUp {
+
+      0% { transform: translateY(100vh) scale(1); opacity: 1; }
+
+      100% { transform: translateY(-50vh) scale(1.5); opacity: 0; }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+
+  <h1>Goosie, will you be my Valentine? ðŸ’˜</h1>
+
+
+  <button class="yes-button" onclick="handleYesClick()">Yes ðŸ’–</button>
+
+  <button class="no-button" onclick="handleNoClick()">No ðŸ˜­</button>
+
+
+  <script>
+
+    let messageIndex = 0;
+
+
+    const messages = [
+
+      "Are you sure? ðŸ¥º",
+
+      "Really sure?? ðŸ˜¢",
+
+      "Think again ðŸ’”",
+
+      "Last chance ðŸ˜­",
+
+      "You are gayðŸ’˜"
+
+    ];
+
+
+    // Function to make floating hearts
+
+    function createHeart() {
+
+      const heart = document.createElement('div');
+
+      heart.className = 'heart';
+
+      heart.textContent = 'ðŸ’–';
+
+      heart.style.left = Math.random() * 100 + 'vw';
+
+      heart.style.fontSize = Math.random() * 24 + 24 + 'px';
+
+      document.body.appendChild(heart);
+
+
+      setTimeout(() => {
+
+        heart.remove();
+
+      }, 5000);
+
+    }
+
+
+    setInterval(createHeart, 500); // spawn hearts every 0.5 sec
+
+
+    function handleNoClick() {
+
+      const noButton = document.querySelector('.no-button');
+
+      const yesButton = document.querySelector('.yes-button');
+
+
+      // Change the No button text
+
+      noButton.textContent = messages[messageIndex];
+
+      messageIndex = (messageIndex + 1) % messages.length;
+
+
+      // Make the Yes button grow
+
+      const currentSize = parseFloat(window.getComputedStyle(yesButton).fontSize);
+
+      yesButton.style.fontSize = `${currentSize * 1.2}px`;
+
+
+      // Make the No button run away
+
+      noButton.style.position = "absolute";
+
+      noButton.style.left = Math.random() * 80 + "vw";
+
+      noButton.style.top = Math.random() * 80 + "vh";
+
+    }
+
+
+    function handleYesClick() {
+
+      document.body.innerHTML = `
+
+        <p>You just made me the happiest person ever.</p>
+
+       
+
+      `;
+
+    }
+
+  </script>
+
+
+</body>
+
+</html>
+
